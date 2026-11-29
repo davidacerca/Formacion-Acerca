@@ -1244,7 +1244,7 @@ return;
 let resource="";
   if(m[1]==="ppt"){
     const viewer=url?`<iframe class="resource-frame" src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}" title="${escapeHtml(m[2])}" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<div class="ppt"><h2>${escapeHtml(m[2])}</h2><p>No hay un enlace de presentación configurado.</p></div>`;
-    resource=`${viewer}${url?`<p><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Abrir o descargar presentación ↗</a></p>`:""}`;
+    resource=`${viewer}${url?``:""}`;
 if (m[1] === "ppt") {
 
     let presentationEmbedUrl = null;
@@ -1307,14 +1307,7 @@ if (m[1] === "ppt") {
         ${
             url
                 ? `
-                    <p>
-                        <a
-                            href="${escapeHtml(url)}"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Abrir o descargar presentación ↗
-                        </a>
-                    </p>
+                    
                 `
                 : ""
         }
@@ -1326,7 +1319,7 @@ if (m[1] === "ppt") {
   const viewer=pdfEmbedUrl
     ? `<div class="pdf-viewer-shell"><iframe class="resource-frame pdf-resource-frame" src="${escapeHtml(pdfEmbedUrl)}" title="${escapeHtml(m[2])}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div><p class="pdf-viewer-hint">Si el documento no aparece, comprueba que el archivo permita la visualización mediante enlace.</p>`
     : `<div class="notice">No hay un enlace válido para mostrar este documento.</div>`;
-  resource=`${viewer}${url?`<p class="pdf-open-link"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Abrir o descargar documento ↗</a></p>`:""}`;
+  resource=`${viewer}${url?``:""}`;
 }else if(m[1]==="test"){
   const dbContent=contentForMod(m);
   if(!dbContent){document.getElementById("contentBody").innerHTML='<div class="card content"><div class="empty">No se ha encontrado este test.</div></div>';return;}
