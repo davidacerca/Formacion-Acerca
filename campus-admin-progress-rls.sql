@@ -4,6 +4,21 @@
 
 begin;
 
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_class c
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public'
+      and c.relname = 'progress'
+      and c.relrowsecurity
+  ) then
+    raise exception 'RLS must be enabled on public.progress before applying admin training progress policies.';
+  end if;
+end;
+$$;
+
 grant select, insert, update on table public.progress to authenticated;
 
 drop policy if exists "Admins can read own training progress" on public.progress;
@@ -41,3 +56,4 @@ with check (
 );
 
 commit;
+
